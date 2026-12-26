@@ -1,10 +1,13 @@
 {
   "name": "Nomad Server",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "slug": "nomad-server",
   "description": "Nomad server node for Home Assistant OS. Joins a HashiCorp Nomad cluster as a voting member. Configure node IP and other server IPs from the HASS UI.",
   "url": "https://github.com/roji-net/ha-nomad",
-  "arch": ["aarch64", "amd64"],
+  "arch": [
+    "aarch64",
+    "amd64"
+  ],
   "startup": "system",
   "boot": "auto",
   "init": false,
@@ -19,7 +22,9 @@
     "4647/tcp": "Nomad RPC",
     "4648/tcp": "Nomad Serf"
   },
-  "map": ["data:rw"],
+  "map": [
+    "data:rw"
+  ],
   "options": {
     "node_name": "hass-nomad",
     "datacenter": "dc1",
@@ -29,7 +34,9 @@
     "bind_addr": "0.0.0.0",
     "advertise_addr": "",
     "data_dir": "/data/nomad",
-    "log_level": "INFO"
+    "log_level": "INFO",
+    "acl_enabled": false,
+    "extra_config": ""
   },
   "schema": {
     "node_name": "str",
@@ -40,6 +47,8 @@
     "bind_addr": "str",
     "advertise_addr": "str",
     "data_dir": "str",
-    "log_level": "list(TRACE|DEBUG|INFO|WARN|ERROR)"
+    "log_level": "list(TRACE|DEBUG|INFO|WARN|ERROR)",
+    "acl_enabled": "bool",
+    "extra_config": "str"
   }
 }

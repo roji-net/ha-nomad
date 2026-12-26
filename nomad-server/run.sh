@@ -11,6 +11,8 @@ BIND_ADDR=$(bashio::config 'bind_addr')
 ADVERTISE_ADDR=$(bashio::config 'advertise_addr')
 DATA_DIR=$(bashio::config 'data_dir')
 LOG_LEVEL=$(bashio::config 'log_level')
+ACL_ENABLED=$(bashio::config 'acl_enabled')
+EXTRA_CONFIG=$(bashio::config 'extra_config')
 
 # Build retry-join HCL list from a comma-separated string
 RETRY_JOIN_LIST=""
@@ -69,6 +71,18 @@ consul {
   enabled = false
 }
 EOF
+
+if bashio::var.true "${ACL_ENABLED}"; then
+    cat >> /etc/nomad/nomad.hcl <<EOF
+acl {
+  enabled = true
+}
+EOF
+fi
+
+if [ -n "${EXTRA_CONFIG}" ] && [ "${EXTRA_CONFIG}" != "null" ]; then
+    echo "${EXTRA_CONFIG}" >> /etc/nomad/nomad.hcl
+fi
 
 bashio::log.info "Starting Nomad server as ${NODE_NAME}"
 bashio::log.info "Data dir: ${DATA_DIR}"
